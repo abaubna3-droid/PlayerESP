@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.RenderLayers;
 import net.minecraft.client.render.VertexRendering;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.util.shape.VoxelShapes;
@@ -59,13 +59,13 @@ public class PlayerEspClient implements ClientModInitializer {
                 return;
             }
 
-            var camera = context.gameRenderer().getCamera().getPos();
+            var camera = context.gameRenderer().getCamera().getCameraPos();
             var matrices = context.matrices();
             var consumers = context.consumers();
 
             if (consumers == null) return;
 
-            var vertex = consumers.getBuffer(RenderLayer.getLines());
+            var vertex = consumers.getBuffer(RenderLayers.LINES);
 
             matrices.push();
             try {
