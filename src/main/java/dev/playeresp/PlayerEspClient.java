@@ -2,7 +2,7 @@ package dev.playeresp;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.client.MinecraftClient;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
@@ -10,9 +10,24 @@ import org.lwjgl.glfw.GLFW;
 public class PlayerEspClient implements ClientModInitializer {
     public static boolean enabled = true;
 
+    private static KeyBinding openSettingsKey;
+
     @Override
     public void onInitializeClient() {
+        openSettingsKey = KeyBindingHelper.registerKeyBinding(
+            new KeyBinding(
+                "key.playeresp.settings",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_P,
+                KeyBinding.Category.MISC
+            )
+        );
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (openSettingsKey.wasPressed()) {
+                client.setScreen(new PlayerEspScreen());
+            }
+
             if (client.world == null || client.player == null) return;
 
             for (var player : client.world.getPlayers()) {
